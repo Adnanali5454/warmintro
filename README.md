@@ -20,8 +20,56 @@ A short page at <code>/i/their-name</code> comes out, with a matching message to
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Warmintro hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Warmintro demo: the intro page list, a page's detail and tracking, the recipient's page, the new page form and settings" width="88%"></a>
+  <br><sub>Screen recording (19 s). Click for the full-quality MP4. Shows the list of intro pages with their tracking, one page's detail, what the recipient sees, the new page form and the profile settings.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Warmintro animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-pages.png"><img src="docs/assets/01-pages.png" alt="Intro pages"></a><br><b>Intro pages</b><br><sub>One page per person, with opens, read depth and replies tracked.</sub></td><td width="50%"><a href="docs/assets/02-page-detail.png"><img src="docs/assets/02-page-detail.png" alt="Page detail"></a><br><b>Page detail</b><br><sub>Edit text in place, rewrite a section, and see views and read depth.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-evidence.png"><img src="docs/assets/03-evidence.png" alt="Claim-by-claim evidence"></a><br><b>Claim-by-claim evidence</b><br><sub>Every claim must trace back to your real profile; unsupported ones are dropped.</sub></td><td width="50%"><a href="docs/assets/04-recipient-page.png"><img src="docs/assets/04-recipient-page.png" alt="What the recipient sees"></a><br><b>What the recipient sees</b><br><sub>A personal, fast page written from their brief and your track record.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-recipient-scrolled.png"><img src="docs/assets/05-recipient-scrolled.png" alt="Evidence on the page"></a><br><b>Evidence on the page</b><br><sub>Specific, checkable proof instead of a generic pitch.</sub></td><td width="50%"><a href="docs/assets/06-new-page.png"><img src="docs/assets/06-new-page.png" alt="New intro page"></a><br><b>New intro page</b><br><sub>Name the person and paste what they need; Warmintro finds the overlap.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-settings.png"><img src="docs/assets/07-settings.png" alt="Profile and settings"></a><br><b>Profile and settings</b><br><sub>Your profile is the only evidence the writer may use about you.</sub></td><td></td></tr>
+</table>
+
+### How it works
+
+You give Warmintro a person and what they need, it writes a page using only claims from your own profile, checks each claim against that profile, and then tracks opens and reading so you know when to follow up.
+
+```mermaid
+flowchart LR
+  A[Person + brief<br/>URL or text] --> B[Research + overlap]
+  P[(Your profile<br/>the only allowed evidence)] --> B
+  B --> C[Draft page]
+  C --> D[Claim check<br/>drop what the profile does not support]
+  D --> E[Published /i/slug]
+  E --> F[Recipient opens]
+  F --> G[Views, read depth, clicks<br/>bots left out]
+  G --> H[Status: opened, replied, meeting booked]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No AI provider is configured, so the pages come from the app's built-in template writer using the invented profile in the repository's seed; no emails were sent.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Warmintro](#why-warmintro)
 - [What you get](#what-you-get)
 - [How it fits together](#how-it-fits-together)
