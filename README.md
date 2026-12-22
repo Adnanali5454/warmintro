@@ -149,6 +149,8 @@ A page's status moves `draft` → `sent` → `opened` on its own. `replied`, `me
 
 ## Quick start
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 You need Node.js 20 or newer and PostgreSQL 14 or newer.
 
 ```bash
